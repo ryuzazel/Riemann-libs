@@ -1,6 +1,6 @@
 server:
   url: "http://localhost:8080"
-  seller_key: "sk_c3809968ff2e883ba82807e263161760c5af48adfb23a4a9"
+  seller_key: "sk_YOUR_KEY_HERE"
 
 sync:
   interval: "5s"

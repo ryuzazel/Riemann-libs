@@ -6,7 +6,7 @@
 
 server:
   url: "http://localhost:8080"                      # address of the marketplace
-  seller_key: "sk_change-this-provider-key"         # the key the marketplace gave you
+  seller_key: "sk_YOUR_KEY_HERE"
 
 sync:
   # How often the agent checks data.json and uploads what changed.
