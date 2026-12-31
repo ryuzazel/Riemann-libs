@@ -1,0 +1,11 @@
+{
+  "name": "riemann-client",
+  "version": "0.1.0",
+  "description": "Riemann client: runs the bundled fetch binary and returns the decrypted JSON as a string",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "engines": { "node": ">=16" },
+  "license": "MIT",
+  "files": ["index.js", "index.d.ts", "bin/"],
+  "scripts": { "test": "node test_api.js && node test_watch.js" }
+}

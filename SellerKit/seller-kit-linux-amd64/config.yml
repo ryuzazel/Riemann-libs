@@ -1,0 +1,9 @@
+server:
+  url: "http://localhost:8080"
+  seller_key: "sk_c3809968ff2e883ba82807e263161760c5af48adfb23a4a9"
+
+sync:
+  interval: "5s"
+  data_file: "data.json"
+  id_field: "id"
+  info_file: "Info.md"

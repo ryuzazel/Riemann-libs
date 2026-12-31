@@ -1,0 +1,8 @@
+[package]
+name = "riemann"
+version = "0.1.0"
+edition = "2021"
+description = "Riemann client: runs the bundled fetch binary and returns the decrypted JSON as a String"
+license = "MIT"
+
+[dependencies]

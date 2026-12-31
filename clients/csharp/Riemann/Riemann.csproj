@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>Riemann</PackageId>
+    <Version>0.1.0</Version>
+      <Description>Riemann client: runs the bundled fetch binary and returns the decrypted JSON as a string</Description>
+  </PropertyGroup>
+  <!-- copy the fetch-* binaries from ../../bin to <output>/bin, where the library finds them -->
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)../../bin')">
+    <None Include="$(MSBuildThisFileDirectory)../../bin/fetch-*" Link="bin/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" Pack="true" PackagePath="contentFiles/any/any/bin" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+// Only the NEWEST record (the last one in the list). The list is never downloaded.
+// Key in RIEMANN_KEY and server in RIEMANN_SERVER (or pass them as riemannWatchLast("key", "server")).
+
+// Once:
+var now = riemannLast();
+print("newest right now: id=" + now.id + "  " + now.product + "  price=" + now.price);
+
+// In a loop: riemannLatest waits for a NEWER record and returns the most recent one.
+// If your loop is slow and several arrive meanwhile, you get only the latest (it never falls behind).
+var h = riemannWatchLast();
+var n = 0;
+while (n < 10) {
+    var r = riemannLatest(h);
+    print("id=" + r.id + "  " + r.product + "  price=" + r.price);
+    n = n + 1;
+}
+riemannClose(h);

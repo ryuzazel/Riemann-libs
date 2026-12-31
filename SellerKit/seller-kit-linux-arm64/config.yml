@@ -1,0 +1,20 @@
+# ============================================================
+#  RIEMANN provider agent configuration
+#  See README.md in this folder for details on each field.
+#  This file is re-read automatically: no need to restart the agent.
+# ============================================================
+
+server:
+  url: "http://localhost:8080"                      # address of the marketplace
+  seller_key: "sk_change-this-provider-key"         # the key the marketplace gave you
+
+sync:
+  # How often the agent checks data.json and uploads what changed.
+  # Accepts ms, s, m, h (e.g. 500ms, 30s, 5m, 2h, 1h30m). Minimum: 100ms.
+  # Buyers listening in real time see your change within about one interval: use "500ms" for near real time
+  # (checking a file that has not changed costs no network).
+  interval: "5s"
+
+  data_file: "data.json"   # data file (in this folder)
+  id_field: "id"           # field that identifies each record (see README)
+  info_file: "Info.md"     # markdown text (like a GitHub README) explaining your data to buyers

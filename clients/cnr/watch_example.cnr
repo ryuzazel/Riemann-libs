@@ -1,0 +1,31 @@
+// Listens to the marketplace in real time: receives only what is new, without downloading everything again.
+// Key in RIEMANN_KEY and server in RIEMANN_SERVER (or pass them as riemannWatch("key", "server")).
+
+function onEvent(var ev) {
+    if (ev.type == "change") {
+        print("version " + ev.version + ": " + len(ev.upsert) + " new/changed, " + len(ev.removed) + " removed");
+
+        var i = 0;
+        while (i < len(ev.upsert)) {
+            print("  NEW/CHANGED  id=" + ev.upsert[i].id + "  " + ev.upsert[i].product + "  price=" + ev.upsert[i].price);
+            i = i + 1;
+        }
+
+        var j = 0;
+        while (j < len(ev.removed)) {
+            print("  REMOVED      id=" + ev.removed[j].id + "  " + ev.removed[j].product);
+            j = j + 1;
+        }
+    }
+
+    if (ev.type == "reset") {
+        print("the data was replaced as a whole: download again with riemann() if you need it");
+    }
+
+    return true;   // return false to stop listening
+}
+
+var h = riemannWatch();
+print("subscribed, waiting for changes...");
+riemannListen(h, "onEvent");
+riemannClose(h);

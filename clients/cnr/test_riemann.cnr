@@ -1,0 +1,25 @@
+// Medias de preco por sabor.
+var fetch = "../bin/fetch-linux-amd64";
+var data = riemann("ak_xxxx.xxxx", "http://localhost:8080");
+print("rows: " + len(data));
+
+function media(var rows, var sabor) {
+    var soma = 0;
+    var qtd = 0;
+    var i = 0;
+    while (i < len(rows)) {
+        if (rows[i].sabor == sabor) {
+            soma = soma + rows[i].preco;
+            qtd = qtd + 1;
+        }
+        i = i + 1;
+    }
+    if (qtd > 0) {
+        print("media " + sabor + ": " + (soma / qtd));
+    }
+    return true;
+}
+
+media(data, "Pepperoni");
+media(data, "Margherita");
+media(data, "Mussarela");
